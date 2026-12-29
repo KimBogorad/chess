@@ -21,7 +21,7 @@ public class Game {
 
     public Game() {
         this.board = new Board();
-        this.currentPlayer = PieceColor.WHITE; // White always starts (racism aside)
+        this.currentPlayer = PieceColor.WHITE; // White always starts
         this.gameStatus = GameStatus.ACTIVE;
         this.moveFactory = new MoveFactory();
         this.moveHistory = new ArrayList<>();
