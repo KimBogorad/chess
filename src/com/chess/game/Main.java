@@ -6,7 +6,7 @@ import com.chess.view.*;
 public class Main {
     public static void main(String[] args) {
         Game game = new Game();
-        ChessView view = new ConsoleView();
+        ChessView view = new SwingView();
         Parser parser = new Parser();
 
         GameController controller = new GameController(game, view, parser);

@@ -23,7 +23,7 @@ A local two-player chess game written in plain Java, with no external libraries.
 
 You need [Java 17 or newer](https://adoptium.net/). Check your version with `java -version`.
 
-1. Download [`ChessGame.jar`](https://github.com/KimBogorad/chess/raw/master/ChessGame.jar).
+1. Download [`ChessGame.jar`](https://github.com/KimBogorad/chess/raw/main/ChessGame.jar).
 2. Double-click it, or run this in the folder you saved it to:
 
 ```
