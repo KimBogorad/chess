@@ -45,8 +45,8 @@ public class Pawn extends GamePiece {
     public List<Ray> getCaptureRays() {
         int direction = (color == PieceColor.WHITE) ? -1 : 1; // White moves up, Black moves down
         List<Ray> captureRays = new ArrayList<>();
-        captureRays.add(generateMove(direction, 1));  // Diagonal right
-        captureRays.add(generateMove(direction, -1)); // Diagonal left
+        captureRays.add(generateMove(direction, 1, false, true));  // Diagonal right: capture-only
+        captureRays.add(generateMove(direction, -1, false, true)); // Diagonal left: capture-only
 
         return captureRays;
     }

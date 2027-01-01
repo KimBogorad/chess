@@ -61,7 +61,13 @@ public abstract class GamePiece {
 
     // CHANGED FOR RAY CLASS REFACTOR
     // helper method for stepping pieces (King, Knight, Pawn)
+    // Default: a single step that can both move to an empty square and capture
     protected Ray generateMove(int rowDelta, int colDelta) {
+        return generateMove(rowDelta, colDelta, true, true);
+    }
+
+    // A single step with explicit permissions (used by the Pawn, whose diagonal is capture-only)
+    protected Ray generateMove(int rowDelta, int colDelta, boolean canMove, boolean canCapture) {
         List<Position> move = new ArrayList<>();
         int newRow = position.row() + rowDelta;
         int newCol = position.col() + colDelta;
@@ -70,8 +76,7 @@ public abstract class GamePiece {
             Position newPosition = new Position(newRow, newCol);
             move.add(newPosition);
         }
-        Ray retMove = new Ray(move, false, false);
-        return retMove;
+        return new Ray(move, canMove, canCapture);
     } 
 
     // CHANGED FOR RAY CLASS REFACTOR
