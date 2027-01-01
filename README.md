@@ -105,7 +105,6 @@ GamePiece (abstract)      Move (abstract)         ChessView (interface)
 - Castling does not check that the squares between the king and rook are empty, and it misses pawns that attack the square the king crosses.
 - For one turn after a pawn moves two squares, the square it skipped blocks queens, rooks and bishops.
 - On the graphical board, some moves are misread: a pawn move can move a different pawn, and two identical pieces on the same file cannot be told apart.
-- The terminal board keeps asking for moves after the game ends.
 
 ## Not supported yet
 
