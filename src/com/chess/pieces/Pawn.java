@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 import com.chess.enums.*;
 import com.chess.board.Position;
+import com.chess.board.Ray;
 
 public class Pawn extends GamePiece {
 
@@ -12,17 +13,17 @@ public class Pawn extends GamePiece {
     }
 
     @Override 
-    public List<List<Position>> getMoveRays() {
-        List<List<Position>> allRays = new ArrayList<>();
+    public List<Ray> getRays() {
+        List<Ray> allRays = new ArrayList<>();
         allRays.addAll(getWalkRays());
         allRays.addAll(getCaptureRays());
         return allRays;
     }
     
     @Override
-    public List<List<Position>> getWalkRays() {
+    public List<Ray> getWalkRays() {
         int direction = (color == PieceColor.WHITE) ? -1 : 1; 
-        List<List<Position>> walkRays = new ArrayList<>();
+        List<Ray> walkRays = new ArrayList<>();
         List<Position> forwardRay = new ArrayList<>();
 
         int nextRow = position.row() + direction;
@@ -35,15 +36,15 @@ public class Pawn extends GamePiece {
                 forwardRay.add(new Position(doubleStepRow, col)); // second step
             }
         }
-
-        walkRays.add(forwardRay);
+        Ray ray = new Ray(forwardRay, true, false);
+        walkRays.add(ray);
         return walkRays;
     }
 
     @Override
-    public List<List<Position>> getCaptureRays() {
+    public List<Ray> getCaptureRays() {
         int direction = (color == PieceColor.WHITE) ? -1 : 1; // White moves up, Black moves down
-        List<List<Position>> captureRays = new ArrayList<>();
+        List<Ray> captureRays = new ArrayList<>();
         captureRays.add(generateMove(direction, 1));  // Diagonal right
         captureRays.add(generateMove(direction, -1)); // Diagonal left
 

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import com.chess.enums.*;
 import com.chess.board.Position;
+import com.chess.board.Ray;
 
 public abstract class GamePiece {
     protected PieceColor color; // Enum: WHITE, BLACK
@@ -40,21 +41,27 @@ public abstract class GamePiece {
     public boolean hasMoved() { return this.hasMoved; }
     public void setHasMoved(boolean hasMoved) { this.hasMoved = hasMoved; }
     
-    public abstract List<List<Position>> getMoveRays();
+    // public abstract List<List<Position>> getMoveRays();
+
+
+    // ### CHANGES FOR RAY CLASS REFACTOR ###
 
     // For the Pawn
-    public List<List<Position>> getWalkRays() {
-        return getMoveRays();
+    public List<Ray> getWalkRays() {
+        return getRays();
     }
 
-    public List<List<Position>> getCaptureRays() {
-        return getMoveRays();
+    public List<Ray> getCaptureRays() {
+        return getRays();
     }
+
+    public abstract List<Ray> getRays();
 
     //----- Protected Helper Methods -----
 
+    // CHANGED FOR RAY CLASS REFACTOR
     // helper method for stepping pieces (King, Knight, Pawn)
-    protected List<Position> generateMove(int rowDelta, int colDelta) {
+    protected Ray generateMove(int rowDelta, int colDelta) {
         List<Position> move = new ArrayList<>();
         int newRow = position.row() + rowDelta;
         int newCol = position.col() + colDelta;
@@ -63,12 +70,13 @@ public abstract class GamePiece {
             Position newPosition = new Position(newRow, newCol);
             move.add(newPosition);
         }
-
-        return move;
+        Ray retMove = new Ray(move, false, false);
+        return retMove;
     } 
 
-    // helper method for sliding pieces (Queen, Rook, Bishop, Pawn)
-    protected List<Position> generateRay(int rowDelta, int colDelta) {
+    // CHANGED FOR RAY CLASS REFACTOR
+    // helper method for sliding pieces (Queen, Rook, Bishop)
+    protected Ray generateRay(int rowDelta, int colDelta) {
         List<Position> ray = new ArrayList<>();
         int currentRow = position.row() + rowDelta;
         int currentCol = position.col() + colDelta;
@@ -79,6 +87,7 @@ public abstract class GamePiece {
             currentRow += rowDelta;
             currentCol += colDelta;
         }
-        return ray;
+        Ray retRay = new Ray(ray, true, true);
+        return retRay;
     }
 }

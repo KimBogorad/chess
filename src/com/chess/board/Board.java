@@ -62,8 +62,8 @@ public class Board {
         List<Position> validMoves = new ArrayList<>();
 
         // Handle walk rays
-        for (List<Position> ray : piece.getWalkRays()) {
-            for (Position pos : ray) {
+        for (Ray ray : piece.getWalkRays()) {
+            for (Position pos : ray.getRayMoves()) {
                 GamePiece pieceAtDest = getPieceAt(pos);
                 
                 if (pieceAtDest == null) {
@@ -77,8 +77,8 @@ public class Board {
         }
 
         // Handle capture rays
-        for (List<Position> ray : piece.getCaptureRays()) {
-            for (Position pos : ray) {
+        for (Ray ray : piece.getCaptureRays()) {
+            for (Position pos : ray.getRayMoves()) {
                 GamePiece pieceAtDest = getPieceAt(pos);
                 
                 if (pieceAtDest == null) {
