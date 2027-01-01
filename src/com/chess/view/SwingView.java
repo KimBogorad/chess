@@ -189,7 +189,12 @@ public class SwingView implements ChessView {
 
     @Override
     public void showGameOver(GameStatus status, PieceColor winner) {
-        String msg = status == GameStatus.MATE ? "CHECKMATE! " + winner + " wins!" : status + "! Draw.";
+        String msg = switch (status) {
+            case MATE -> "Checkmate! " + winner + " wins.";
+            case STALEMATE -> "Stalemate. The game is a draw.";
+            case DRAW -> "Draw by insufficient material.";
+            case ACTIVE -> "";
+        };
         statusLabel.setText(msg);
         JOptionPane.showMessageDialog(frame, msg, "Game Over", JOptionPane.INFORMATION_MESSAGE);
     }
