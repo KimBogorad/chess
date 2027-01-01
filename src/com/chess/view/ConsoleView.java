@@ -13,11 +13,11 @@ public class ConsoleView implements ChessView {
     private final Scanner scanner;
     private Consumer<String> moveConsumer;
     private PieceColor currentPlayer;
-    private GameStatus gameStatus;
+    private boolean gameStatus;
 
     public ConsoleView() {
         this.scanner = new Scanner(System.in);
-        this.gameStatus = GameStatus.ACTIVE;
+        this.gameStatus = true;
     }
 
     @Override
@@ -60,7 +60,7 @@ public class ConsoleView implements ChessView {
 
     @Override
     public void startInputLoop() {
-        while (this.gameStatus == GameStatus.ACTIVE) {
+        while (this.gameStatus) {
             System.out.print(currentPlayer + "'s turn. Enter move (e.g., e4, Nf3, O-O): ");
             String input = scanner.nextLine().trim();
             
@@ -92,6 +92,7 @@ public class ConsoleView implements ChessView {
             System.out.println("DRAW! Insufficient game pieces on the board.");
         }
         System.out.println("==================================\n");
+        this.gameStatus = false;
     }
 
     // Helper method to help draw the board
